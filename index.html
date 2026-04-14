@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShareBuy — Own a Piece of the Future</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #050505;
+      --white: #f5f0e8;
+      --lime: #c8ff00;
+      --orange: #ff5c00;
+      --pink: #ff2d78;
+      --blue: #00c2ff;
+      --gold: #ffd000;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(5,5,5,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,255,0,0.15);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--lime);
+    }
+    .logo span { color: var(--orange); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--lime); }
+    .nav-cta {
+      background: var(--lime);
+      color: var(--black) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--orange); color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+      gap: 3rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 50%, rgba(200,255,0,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(255,92,0,0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 10%, rgba(0,194,255,0.06) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,255,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,255,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .tag {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--black);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+    h1 .accent { color: var(--lime); display: block; }
+    h1 .accent2 { color: var(--orange); }
+    .hero-desc {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.7);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--lime);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border: 1.5px solid rgba(245,240,232,0.3);
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* ── TICKER CARD ── */
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .ticker-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,255,0,0.2);
+      border-radius: 8px;
+      padding: 1.4rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.3s, transform 0.3s;
+      animation: fadeInRight 0.6s ease both;
+    }
+    .ticker-card:nth-child(1) { animation-delay: 0.1s; }
+    .ticker-card:nth-child(2) { animation-delay: 0.2s; }
+    .ticker-card:nth-child(3) { animation-delay: 0.3s; }
+    .ticker-card:nth-child(4) { animation-delay: 0.4s; }
+    .ticker-card:hover { border-color: var(--lime); transform: translateX(-4px); }
+    .ticker-info { display: flex; flex-direction: column; gap: 0.2rem; }
+    .ticker-sym {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .ticker-name { font-size: 0.78rem; color: rgba(245,240,232,0.5); }
+    .ticker-right { text-align: right; }
+    .ticker-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .up { color: var(--lime); }
+    .down { color: var(--pink); }
+    .ticker-change { font-size: 0.75rem; opacity: 0.8; }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(200,255,0,0.15);
+      border-bottom: 1px solid rgba(200,255,0,0.15);
+      background: rgba(200,255,0,0.04);
+      padding: 0.7rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 25s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--lime);
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── STATS ── */
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-box {
+      padding: 3.5rem 3rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--lime);
+      transition: height 0.6s ease;
+    }
+    .stat-box:hover::before { height: 100%; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--lime);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.5);
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; }
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 1.2rem;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.6);
+      max-width: 520px;
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #how {
+      background: rgba(255,92,0,0.04);
+      border-top: 1px solid rgba(255,92,0,0.12);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .step {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 2.5rem;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .step:hover { border-color: var(--orange); transform: translateY(-6px); }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(255,92,0,0.15);
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+    }
+    .step-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .step h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.7rem;
+      color: var(--orange);
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.6);
+      line-height: 1.7;
+    }
+
+    /* ── PACKAGES ── */
+    #packages { border-top: 1px solid rgba(200,255,0,0.1); }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .package {
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .package:hover { transform: translateY(-8px); }
+    .package.featured {
+      border-color: var(--lime);
+      background: rgba(200,255,0,0.05);
+    }
+    .package.featured::after {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 1.2rem; right: -2rem;
+      background: var(--lime);
+      color: var(--black);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.3rem 2.5rem;
+      transform: rotate(35deg);
+      letter-spacing: 1px;
+    }
+    .pkg-tier {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .pkg-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .pkg-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.8rem;
+      line-height: 1;
+      color: var(--lime);
+      margin-bottom: 0.3rem;
+    }
+    .pkg-price span { font-size: 1.5rem; }
+    .pkg-sub {
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.4);
+      margin-bottom: 2rem;
+    }
+    .pkg-features { list-style: none; margin-bottom: 2rem; }
+    .pkg-features li {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.75);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+    }
+    .pkg-features li::before {
+      content: '✦';
+      color: var(--lime);
+      font-size: 0.6rem;
+      flex-shrink: 0;
+    }
+    .pkg-btn {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1.5px solid var(--lime);
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .pkg-btn:hover, .package.featured .pkg-btn {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    /* ── WHY ── */
+    #why {
+      background: rgba(0,194,255,0.03);
+      border-top: 1px solid rgba(0,194,255,0.1);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+      transition: border-color 0.3s;
+    }
+    .why-card:hover { border-color: var(--blue); }
+    .why-icon { font-size: 2rem; margin-bottom: 0.9rem; }
+    .why-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+    .why-card p {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.6);
+      line-height: 1.7;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background: var(--lime);
+      color: var(--black);
+      text-align: center;
+      padding: 6rem 4rem;
+    }
+    #cta .section-tag { color: rgba(0,0,0,0.5); }
+    #cta h2 { color: var(--black); }
+    #cta .section-desc { color: rgba(0,0,0,0.65); margin: 0 auto 2.5rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; }
+    .btn-dark {
+      background: var(--black);
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .btn-dark:hover { transform: translateY(-3px); }
+    .btn-light {
+      background: transparent;
+      color: var(--black);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: 2px solid var(--black);
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-light:hover { background: var(--black); color: var(--lime); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4rem;
+      border-top: 1px solid rgba(200,255,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--lime);
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.4);
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.3);
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+      #stats { grid-template-columns: 1fr 1fr; }
+      .stat-box { border-bottom: 1px solid rgba(255,255,255,0.06); }
+      section { padding: 4rem 1.5rem; }
+      .steps, .packages-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Share<span>BUY</span></div>
+  <ul>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <span class="tag">🚀 Investing Made Bold</span>
+    <h1>
+      BUY <span class="accent">COMPANY</span>
+      <span class="accent2">SHARES.</span>
+      BUILD WEALTH.
+    </h1>
+    <p class="hero-desc">
+      Invest in top-performing companies with confidence. Get real equity, real returns, and a platform that puts your financial future first — starting from just $50.
+    </p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">Start Investing →</a>
+      <a href="#how" class="btn-outline">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="ticker-card">
+      <div class="ticker-info"><span class="ticker-sym">AAPL</span><span class="ticker-name">Apple Inc.</span></div>
+      <div class="ticker-right"><div class="ticker-price up">$189.42</div><div class="ticker-change up">▲ +2.34%</div></div>
+    </div>
+    <div class="ticker-card">
+      <div class="ticker-info"><span class="ticker-sym">GOOGL</span><span class="ticker-name">Alphabet Inc.</span></div>
+      <div class="ticker-right"><div class="ticker-price up">$141.78</div><div class="ticker-change up">▲ +1.09%</div></div>
+    </div>
+    <div class="ticker-card">
+      <div class="ticker-info"><span class="ticker-sym">TSLA</span><span class="ticker-name">Tesla Inc.</span></div>
+      <div class="ticker-right"><div class="ticker-price down">$178.20</div><div class="ticker-change down">▼ -0.87%</div></div>
+    </div>
+    <div class="ticker-card">
+      <div class="ticker-info"><span class="ticker-sym">NVDA</span><span class="ticker-name">NVIDIA Corp.</span></div>
+      <div class="ticker-right"><div class="ticker-price up">$498.30</div><div class="ticker-change up">▲ +4.21%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">AAPL +2.34%</span>
+    <span class="marquee-item">MSFT +1.12%</span>
+    <span class="marquee-item">GOOGL +1.09%</span>
+    <span class="marquee-item">AMZN +0.78%</span>
+    <span class="marquee-item">NVDA +4.21%</span>
+    <span class="marquee-item">META +2.05%</span>
+    <span class="marquee-item">TSLA -0.87%</span>
+    <span class="marquee-item">NFLX +3.40%</span>
+    <span class="marquee-item">JPM +0.55%</span>
+    <span class="marquee-item">BRK +1.23%</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">AAPL +2.34%</span>
+    <span class="marquee-item">MSFT +1.12%</span>
+    <span class="marquee-item">GOOGL +1.09%</span>
+    <span class="marquee-item">AMZN +0.78%</span>
+    <span class="marquee-item">NVDA +4.21%</span>
+    <span class="marquee-item">META +2.05%</span>
+    <span class="marquee-item">TSLA -0.87%</span>
+    <span class="marquee-item">NFLX +3.40%</span>
+    <span class="marquee-item">JPM +0.55%</span>
+    <span class="marquee-item">BRK +1.23%</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-box reveal">
+    <div class="stat-num">$2.4B+</div>
+    <div class="stat-label">Total Assets Managed</div>
+  </div>
+  <div class="stat-box reveal">
+    <div class="stat-num">180K+</div>
+    <div class="stat-label">Active Investors</div>
+  </div>
+  <div class="stat-box reveal">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Companies Available</div>
+  </div>
+  <div class="stat-box reveal">
+    <div class="stat-num">98.7%</div>
+    <div class="stat-label">Customer Satisfaction</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-tag">// Process</div>
+  <h2>HOW IT <span style="color:var(--orange)">WORKS</span></h2>
+  <p class="section-desc">Three simple steps stand between you and owning shares in the world's greatest companies.</p>
+  <div class="steps">
+    
